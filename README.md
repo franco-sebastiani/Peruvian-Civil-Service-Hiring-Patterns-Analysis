@@ -30,11 +30,20 @@ Job postings in Peru's civil service exhibit statistically significant deviation
 ## Getting Started
 
 ### Installation
+The project runs in a local virtual environment (`.venv`, excluded from version control) on Python 3.12. On macOS Intel this version is required, because PyTorch wheels for that platform stop at 2.2.2.
+
 ```bash
 git clone https://github.com/franco-sebastiani/Peruvian-Civil-Service-Hiring-Patterns-Analysis.git
 cd Peruvian-Civil-Service-Hiring-Patterns-Analysis
-pip install -r requirements.txt
+
+python3.12 -m venv .venv            # create the environment
+source .venv/bin/activate           # activate it in the current shell
+python -m pip install --upgrade pip
+pip install -r requirements.txt     # exact pinned versions
+playwright install firefox          # browser driven by the scraper
 ```
+
+Dependencies are tracked in two files. `requirements.in` lists the packages the code imports directly and is the one to edit. `requirements.txt` is the pinned lock generated from a working environment with `pip freeze > requirements.txt`, and is regenerated after any change to `requirements.in`.
 
 ### Data Setup
 

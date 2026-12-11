@@ -196,3 +196,9 @@ servir/data/transformed/**/*.db
 !servir/data/transformed/*/schema.py
 !servir/data/transformed/*/queries.py
 !servir/data/transformed/*/operations.py
+
+# macOS Finder metadata
+.DS_Store
+
+# Anaconda project metadata
+anaconda_projects/

@@ -1,0 +1,25 @@
+# Direct dependencies of this project. Edit this file, not requirements.txt.
+# After any change, rebuild the lock with
+#   pip install -r requirements.in && pip freeze > requirements.txt
+#
+# Target is Python 3.12 on macOS Intel (x86_64). PyTorch stopped publishing
+# macOS Intel wheels after 2.2.2, which supports Python up to 3.12 and was
+# built against NumPy 1.x. The pins and caps below follow from that.
+
+# Extraction (the scraper drives Firefox, so run `playwright install firefox` once)
+playwright
+
+# Cleaning and transformation
+pandas>=2.2,<3              # pandas 3 changes copy and string-dtype behaviour, upgrade deliberately
+numpy<2                     # torch 2.2.2 was compiled against NumPy 1.x
+torch==2.2.2                # last release with macOS Intel wheels
+sentence-transformers
+transformers<5              # transformers 5 disables PyTorch below 2.6
+scikit-learn
+thefuzz
+tqdm
+
+# Analysis notebooks
+matplotlib
+seaborn
+ipykernel
